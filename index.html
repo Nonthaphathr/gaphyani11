@@ -6014,7 +6014,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           var tone = R.tone && R.tone[p], flag = R.flag && R.flag[p];
           var col = GREY + '|8';
           var bb = { top: col, left: col, right: col, bottom: null }, wb = { top: null, left: col, right: col, bottom: col };
-          var bandInner = tone ? para(run(tone[0], { size: 22, color: tone[2] }), { align: 'center', exact: 240 })
+          var bandInner = tone ? para(run(tone[0], { size: tone[0].length > 7 ? 17 : 22, color: tone[2] }), { align: 'center', exact: 240 })
                                : para(run(thNum(p), { size: 20, color: '9A9A9A' }), { align: 'center', exact: 240 });
           band += cell(spec.boxW, bandInner, { b: bb, fill: tone ? tone[1] : null });
           var key = 'v' + spec.vid(s, ri + 1) + '_p' + (spec.pos ? spec.pos(ri + 1, p) : p), w = words && words[key] ? String(words[key]).trim() : '';
